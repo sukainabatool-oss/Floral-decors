@@ -1,0 +1,333 @@
+/* =====================
+   GENERAL STYLES
+===================== */
+body{
+    font-family:'Roboto',sans-serif;
+    margin:0;
+    padding:0;
+    background:#fefefe;
+    color:#07342C;
+}
+
+/* =====================
+   HEADER
+===================== */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:#07342C;
+    color:#D4AF37;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo-container{display:flex;align-items:center;}
+.logo{height:50px;margin-right:10px;}
+.logo-text{font-size:1.5rem;font-weight:bold;color:#D4AF37;}
+
+header nav a{
+    margin:0 15px;
+    text-decoration:none;
+    color:#D4AF37;
+    font-weight:500;
+    transition:.3s;
+}
+header nav a:hover{color:#fff;}
+
+/* =====================
+   USER DROPDOWN
+===================== */
+.user-dropdown{position:relative;display:inline-block;}
+.user-dropdown button{
+    background:#D4AF37;
+    border:none;
+    color:#07342C;
+    padding:8px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+.user-dropdown button:hover{background:#fff;}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    right:0;
+    background:#07342C;
+    min-width:150px;
+    border-radius:8px;
+    box-shadow:0 8px 16px rgba(0,0,0,.2);
+    z-index:100;
+}
+.dropdown-content a{
+    color:#D4AF37;
+    padding:10px 15px;
+    display:block;
+    text-decoration:none;
+}
+.dropdown-content a:hover{
+    background:#D4AF37;
+    color:#07342C;
+}
+.user-dropdown:hover .dropdown-content,
+.dropdown-content.show{display:block;}
+
+/* =====================
+   SLIDER
+===================== */
+.slider{
+    position:relative;
+    height:500px;
+    overflow:hidden;
+    border-radius:15px;
+    margin:30px;
+}
+.slide{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transition:opacity 1s ease-in-out;
+}
+.slide.active{opacity:1;}
+.slide img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+    border-radius:15px;
+}
+.slide-text{
+    position:absolute;
+    top:70%;
+    left:5%;
+    transform:translateY(-50%);
+    color:#fff;
+    text-shadow:1px 1px 10px rgba(0,0,0,.7);
+}
+.slide-text h2{font-size:3rem;color:#D4AF37;}
+.slide-text p{font-size:1.2rem;}
+.slide-text button{
+    padding:12px 25px;
+    background:#D4AF37;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+.slide-text button:hover{background:#fff;}
+
+/* =====================
+   HIGHLIGHTS
+===================== */
+.highlights{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    padding:50px;
+    background:#f0f0f0;
+}
+.highlights div{
+    background:#07342C;
+    color:#D4AF37;
+    border-radius:15px;
+    padding:30px;
+    text-align:center;
+    transition:.3s;
+}
+.highlights div:hover{transform:translateY(-10px);}
+
+/* =====================
+   CATEGORIES & PRODUCTS
+===================== */
+.category-list,.product-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    padding:50px;
+}
+
+.category-list div,.product-card{
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+    transition:.3s;
+}
+.category-list div:hover,
+.product-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 25px rgba(0,0,0,.2);
+}
+
+.category-list img,
+.product-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.product-card button{
+    padding:10px 20px;
+    background:#D4AF37;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+.product-card button:hover{
+    background:#07342C;
+    color:#D4AF37;
+}
+
+/* =====================
+   FORMS (SIGNUP)
+===================== */
+.form-container{
+    width:360px;
+    margin:50px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 20px 30px rgba(0,0,0,.1);
+    animation:slideFadeIn .8s ease-out forwards;
+    transform:translateY(30px);
+    opacity:0;
+}
+@keyframes slideFadeIn{
+    to{transform:none;opacity:1;}
+}
+
+.form-container input,
+.form-container select,
+.form-container button,
+.form-container a{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+    opacity:0;
+    transform:translateY(15px);
+    animation:inputFade .6s ease forwards;
+}
+
+@keyframes inputFade{
+    to{opacity:1;transform:none;}
+}
+
+.form-container button{
+    background:#D4AF37;
+    border:none;
+    cursor:pointer;
+}
+.form-container button:hover{
+    background:#07342C;
+    color:#D4AF37;
+}
+
+/* =====================
+   LOGIN PAGE
+===================== */
+.login-body{
+    background:#07342C;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-wrapper{
+    width:900px;
+    height:450px;
+    background:#fff;
+    border-radius:20px;
+    display:flex;
+    overflow:hidden;
+}
+
+.login-left{
+    width:50%;
+    padding:50px;
+    background:#D4AF37;
+}
+
+.login-right{
+    width:50%;
+    padding:50px;
+}
+
+.login-right input{
+    width:100%;
+    padding:12px;
+    border-radius:20px;
+    border:1px solid #ccc;
+    margin-bottom:15px;
+}
+
+.login-right button{
+    width:100%;
+    padding:12px;
+    background:#07342C;
+    color:#D4AF37;
+    border:none;
+    border-radius:20px;
+}
+.login-right button:hover{
+    background:#D4AF37;
+    color:#07342C;
+}
+
+/* =====================
+   FOOTER
+===================== */
+footer{
+    background:#07342C;
+    color:#D4AF37;
+    padding:30px 50px;
+}
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media(max-width:768px){
+    header{flex-direction:column;}
+    .login-wrapper{flex-direction:column;height:auto;width:90%;}
+    .login-left,.login-right{width:100%;}
+}
+
+
+
+
+
+
+
+.product {
+            display: flex;
+            /* background-color: #C6D870; */
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .product img {
+            height: 400px;
+            width: 500px;
+            border-radius: 8%;
+        }
+
+        .para p {
+            width: 600px;
+        }
+
+        .para h2 {
+            background-color: #8FA31E;
+            width: fit-content;
+            margin-top: 10px;
+        }
+
+        .para {
+            padding: 120px;
+        }

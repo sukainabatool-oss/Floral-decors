@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home - Floral Decors | Premium Floral Arrangements</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+    :root {
+        --primary: #e8a4c4;
+        --primary-dark: #d87ba8;
+        --secondary: #8bc34a;
+        --dark: #333;
+        --light: #f9f9f9;
+        --gray: #777;
+        --light-gray: #f5f5f5;
+        --white: #ffffff;
+        --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s ease;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background-color: var(--white);
+    }
+
+    /* Header Styles */
+    header {
+        background-color: var(--white);
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 0 5%;
+    }
+
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo {
+        height: 50px;
+        width: auto;
+    }
+
+    .logo-text {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        letter-spacing: -0.5px;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 500;
+        font-size: 1.05rem;
+        transition: var(--transition);
+        position: relative;
+        padding: 5px 0;
+    }
+
+    nav a:hover {
+        color: var(--primary);
+    }
+
+    nav a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--primary);
+        transition: var(--transition);
+    }
+
+    nav a:hover::after {
+        width: 100%;
+    }
+
+    nav a.active {
+        color: var(--primary-dark);
+        font-weight: 600;
+    }
+
+    nav a.active::after {
+        width: 100%;
+    }
+
+    .user-dropdown {
+        position: relative;
+        margin-left: 10px;
+    }
+
+    .user-dropdown button {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .user-dropdown button:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: var(--white);
+        min-width: 180px;
+        box-shadow: var(--shadow);
+        border-radius: 8px;
+        z-index: 1;
+        overflow: hidden;
+        right: 0;
+        top: 100%;
+    }
+
+    .user-dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    .dropdown-content a {
+        color: var(--dark);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        border-bottom: 1px solid var(--light-gray);
+        transition: var(--transition);
+    }
+
+    .dropdown-content a:hover {
+        background-color: var(--light-gray);
+        color: var(--primary);
+        padding-left: 20px;
+    }
+
+    /* Improved Carousel */
+    .carousel-container {
+        position: relative;
+        height: 85vh;
+        max-height: 800px;
+        overflow: hidden;
+        margin-bottom: 80px;
+    }
+
+    .carousel-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .carousel-slide.active {
+        opacity: 1;
+    }
+
+    .carousel-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.85);
+    }
+
+    .slide-content {
+        position: absolute;
+        top: 50%;
+        left: 10%;
+        transform: translateY(-50%);
+        color: var(--white);
+        max-width: 600px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px) translateY(-50%);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) translateY(-50%);
+        }
+    }
+
+    .slide-content h2 {
+        font-size: 3.2rem;
+        margin-bottom: 20px;
+        line-height: 1.1;
+    }
+
+    .slide-content p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        max-width: 500px;
+    }
+
+    .slide-content button {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 15px 35px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .slide-content button:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Carousel Controls */
+    .carousel-controls {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        z-index: 10;
+    }
+
+    .carousel-indicators {
+        display: flex;
+        gap: 12px;
+    }
+
+    .carousel-indicators span {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .carousel-indicators span.active {
+        background-color: var(--white);
+        transform: scale(1.2);
+    }
+
+    .carousel-nav {
+        display: flex;
+        gap: 10px;
+    }
+
+    .carousel-nav button {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        transition: var(--transition);
+        backdrop-filter: blur(5px);
+    }
+
+    .carousel-nav button:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+    }
+
+    /* Highlights Section */
+    .highlights {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        padding: 60px 5%;
+        background-color: var(--light-gray);
+        margin-bottom: 80px;
+        flex-wrap: wrap;
+    }
+
+    .highlights div {
+        text-align: center;
+        max-width: 320px;
+        padding: 30px;
+        background-color: var(--white);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+
+    .highlights div:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .highlights h3 {
+        color: var(--primary-dark);
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .highlights h3 i {
+        font-size: 1.8rem;
+    }
+
+    .highlights p {
+        color: var(--gray);
+        line-height: 1.6;
+    }
+
+    /* Services Section */
+    .services-section {
+        padding: 0 5% 100px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+        font-size: 2.5rem;
+        color: var(--dark);
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-title h2::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background-color: var(--primary);
+    }
+
+    .section-title p {
+        color: var(--gray);
+        max-width: 700px;
+        margin: 0 auto;
+        font-size: 1.1rem;
+    }
+
+    .services-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 50px;
+    }
+
+    .service-card {
+        background-color: var(--white);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        height: 100%;
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-img {
+        height: 250px;
+        overflow: hidden;
+    }
+
+    .service-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+    }
+
+    .service-card:hover .service-img img {
+        transform: scale(1.05);
+    }
+
+    .service-content {
+        padding: 30px;
+    }
+
+    .service-content h3 {
+        font-size: 1.6rem;
+        color: var(--dark);
+        margin-bottom: 15px;
+    }
+
+    .service-content p {
+        color: var(--gray);
+        margin-bottom: 20px;
+        line-height: 1.7;
+    }
+
+    .service-btn {
+        display: inline-block;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        padding-bottom: 3px;
+        border-bottom: 2px solid transparent;
+    }
+
+    .service-btn:hover {
+        color: var(--primary-dark);
+        border-bottom: 2px solid var(--primary);
+    }
+
+    /* Footer */
+    footer {
+        background-color: #2c2c2c;
+        color: var(--light);
+        padding-top: 60px;
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        padding: 0 5% 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .footer-container div {
+        padding: 0 15px;
+    }
+
+    .footer-container h4 {
+        font-size: 1.3rem;
+        margin-bottom: 25px;
+        color: var(--white);
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .footer-container h4::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 2px;
+        background-color: var(--primary);
+    }
+
+    .footer-container p {
+        color: #aaa;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    .footer-container a {
+        display: block;
+        color: #aaa;
+        text-decoration: none;
+        margin-bottom: 12px;
+        transition: var(--transition);
+    }
+
+    .footer-container a:hover {
+        color: var(--primary);
+        padding-left: 5px;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding: 25px 5%;
+        border-top: 1px solid #444;
+        color: #aaa;
+        font-size: 0.9rem;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+        .slide-content h2 {
+            font-size: 2.8rem;
+        }
+        
+        .highlights {
+            gap: 30px;
+        }
+        
+        .services-container {
+            grid-template-columns: 1fr;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .header-container {
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px 0;
+        }
+        
+        nav {
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .carousel-container {
+            height: 70vh;
+        }
+        
+        .slide-content {
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 90%;
+        }
+        
+        .slide-content h2 {
+            font-size: 2.2rem;
+        }
+        
+        .carousel-controls {
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .highlights div {
+            max-width: 100%;
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .slide-content h2 {
+            font-size: 1.8rem;
+        }
+        
+        .slide-content p {
+            font-size: 1rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+        }
+        
+        .footer-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="logo-container">
+            <img src="images/Logos/logo (7).png" class="logo" alt="Floral Decors Logo">
+            <span class="logo-text">Floral Decors</span>
+        </div>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="flowers.html">Flowers</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <div class="user-dropdown">
+                <button><i class="fas fa-user"></i> User</button>
+                <div class="dropdown-content">
+                    <a href="loginform.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="signupform.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+                    <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Improved Carousel -->
+<div class="carousel-container">
+    <div class="carousel-slide active">
+        <img src="./images/Slides/Slide (1).jpg" alt="Fresh Flower Bouquet">
+        <div class="slide-content">
+            <h2>Fresh Flowers Delivered Daily</h2>
+            <p>Make every moment special with our exquisite bouquets. Handcrafted with premium blooms for all occasions.</p>
+            <button onclick="location.href='categories.html'">Shop Now</button>
+        </div>
+    </div>
+    <div class="carousel-slide">
+        <img src="./images/Slides/Slide (5).jpg" alt="Beautiful Floral Arrangement">
+        <div class="slide-content">
+            <h2>Beautiful Arrangements</h2>
+            <p>Perfect flowers for birthdays, weddings, anniversaries, and every special moment in between.</p>
+            <button onclick="location.href='categories.html'">View Collection</button>
+        </div>
+    </div>
+    <div class="carousel-slide">
+        <img src="./images/Slides/Slide (6).jpg" alt="Floral Gift Box">
+        <div class="slide-content">
+            <h2>Send Love & Happiness</h2>
+            <p>Express your feelings with our premium floral designs delivered with care across Pakistan.</p>
+            <button onclick="location.href='categories.html'">Explore Now</button>
+        </div>
+    </div>
+    
+    <!-- Carousel Controls -->
+    <div class="carousel-controls">
+        <div class="carousel-indicators">
+            <span class="active" data-index="0"></span>
+            <span data-index="1"></span>
+            <span data-index="2"></span>
+        </div>
+        <div class="carousel-nav">
+            <button class="prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="next-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+</div>
+
+<!-- Highlights -->
+<section class="highlights">
+    <div>
+        <h3><i class="fas fa-seedling"></i> Fresh Flowers</h3>
+        <p>Delivered fresh every day, straight from the farm. Our flowers are handpicked for quality and longevity.</p>
+    </div>
+    <div>
+        <h3><i class="fas fa-gift"></i> Gift Wrapping</h3>
+        <p>Beautifully wrapped gifts to make your surprise perfect. Add a personal touch with our custom wrapping.</p>
+    </div>
+    <div>
+        <h3><i class="fas fa-shipping-fast"></i> Fast Delivery</h3>
+        <p>Quick and safe delivery across all major cities. Same-day delivery available in selected areas.</p>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section">
+    <div class="section-title">
+        <h2>Our Premium Services</h2>
+        <p>From intimate gatherings to grand celebrations, we create magical floral experiences for every occasion</p>
+    </div>
+    
+    <div class="services-container">
+        <div class="service-card">
+            <div class="service-img">
+                <img src="./images/home/mehndi decors 1.jpg" alt="Wedding Stage Decoration">
+            </div>
+            <div class="service-content">
+                <h3>Wedding Stage Decoration</h3>
+                <p>Transform your wedding stage into a floral paradise with our bespoke decoration services. We create stunning backdrops and arrangements that reflect your unique love story.</p>
+                <a href="#" class="service-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-img">
+                <img src="./images/home/bridal car.jpg" alt="Wedding Car Decoration">
+            </div>
+            <div class="service-content">
+                <h3>Wedding Car Decoration</h3>
+                <p>Make a grand entrance with our exquisite wedding car decorations. From elegant floral garlands to intricate designs, we'll make your vehicle truly special.</p>
+                <a href="#" class="service-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-img">
+                <img src="./images/home/bridal room.jpg" alt="Bridal Room Decoration">
+            </div>
+            <div class="service-content">
+                <h3>Bridal Room Decoration</h3>
+                <p>Create a romantic ambiance for the bride with our luxurious bridal room decorations. Fresh flowers, elegant arrangements, and attention to every detail.</p>
+                <a href="#" class="service-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div>
+            <h4>About Floral Decors</h4>
+            <p>Floral Decors delivers premium flowers and decoration services across Pakistan. With over a decade of experience, we create unforgettable floral experiences.</p>
+        </div>
+        <div>
+            <h4>Quick Links</h4>
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="flowers.html">Flowers</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div>
+            <h4>Contact Us</h4>
+            <p><i class="fas fa-envelope"></i> Email: info@floraldecors.com</p>
+            <p><i class="fas fa-phone"></i> Phone: +92 300 1234567</p>
+            <p><i class="fas fa-map-marker-alt"></i> Address: Main Boulevard, Lahore, Pakistan</p>
+        </div>
+        <div>
+            <h4>Follow Us</h4>
+            <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="#"><i class="fab fa-pinterest"></i> Pinterest</a>
+            <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2025 Floral Decors. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--primary);"></i>
+    </div>
+</footer>
+
+<script>
+    // Carousel functionality
+    class Carousel {
+        constructor() {
+            this.slides = document.querySelectorAll('.carousel-slide');
+            this.indicators = document.querySelectorAll('.carousel-indicators span');
+            this.prevBtn = document.querySelector('.prev-btn');
+            this.nextBtn = document.querySelector('.next-btn');
+            this.currentSlide = 0;
+            this.autoSlideInterval = null;
+            this.autoSlideDelay = 5000; // 5 seconds
+            
+            this.init();
+        }
+        
+        init() {
+            // Set up event listeners
+            this.prevBtn.addEventListener('click', () => this.prevSlide());
+            this.nextBtn.addEventListener('click', () => this.nextSlide());
+            
+            // Indicator click events
+            this.indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => this.goToSlide(index));
+            });
+            
+            // Start auto sliding
+            this.startAutoSlide();
+            
+            // Pause auto slide on hover
+            const carousel = document.querySelector('.carousel-container');
+            carousel.addEventListener('mouseenter', () => this.stopAutoSlide());
+            carousel.addEventListener('mouseleave', () => this.startAutoSlide());
+        }
+        
+        showSlide(index) {
+            // Hide all slides
+            this.slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Remove active class from all indicators
+            this.indicators.forEach(indicator => {
+                indicator.classList.remove('active');
+            });
+            
+            // Ensure index is within bounds
+            if (index >= this.slides.length) {
+                this.currentSlide = 0;
+            } else if (index < 0) {
+                this.currentSlide = this.slides.length - 1;
+            } else {
+                this.currentSlide = index;
+            }
+            
+            // Show current slide
+            this.slides[this.currentSlide].classList.add('active');
+            this.indicators[this.currentSlide].classList.add('active');
+        }
+        
+        nextSlide() {
+            this.showSlide(this.currentSlide + 1);
+        }
+        
+        prevSlide() {
+            this.showSlide(this.currentSlide - 1);
+        }
+        
+        goToSlide(index) {
+            this.showSlide(index);
+        }
+        
+        startAutoSlide() {
+            this.stopAutoSlide(); // Clear any existing interval
+            this.autoSlideInterval = setInterval(() => {
+                this.nextSlide();
+            }, this.autoSlideDelay);
+        }
+        
+        stopAutoSlide() {
+            if (this.autoSlideInterval) {
+                clearInterval(this.autoSlideInterval);
+                this.autoSlideInterval = null;
+            }
+        }
+    }
+    
+    // Initialize carousel when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+        new Carousel();
+        
+        // Header shadow on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+            }
+        });
+        
+        // User dropdown functionality
+        const userDropdowns = document.querySelectorAll('.user-dropdown');
+        
+        userDropdowns.forEach(dropdown => {
+            const button = dropdown.querySelector('button');
+            const content = dropdown.querySelector('.dropdown-content');
+            
+            // Toggle dropdown on button click
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                content.style.display = content.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // Close dropdown when clicking elsewhere
+            document.addEventListener('click', () => {
+                content.style.display = 'none';
+            });
+            
+            // Prevent dropdown from closing when clicking inside it
+            content.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+    });
+</script>
+</body>
+</html>

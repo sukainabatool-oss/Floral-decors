@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Categories - Floral Decors | Shop by Occasion</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+    :root {
+        --primary: #e8a4c4;
+        --primary-dark: #d87ba8;
+        --secondary: #8bc34a;
+        --dark: #333;
+        --light: #f9f9f9;
+        --gray: #777;
+        --light-gray: #f5f5f5;
+        --white: #ffffff;
+        --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s ease;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background-color: var(--white);
+    }
+
+    /* Header Styles */
+    header {
+        background-color: var(--white);
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 0 5%;
+    }
+
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo {
+        height: 50px;
+        width: auto;
+    }
+
+    .logo-text {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        letter-spacing: -0.5px;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 500;
+        font-size: 1.05rem;
+        transition: var(--transition);
+        position: relative;
+        padding: 5px 0;
+    }
+
+    nav a:hover {
+        color: var(--primary);
+    }
+
+    nav a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--primary);
+        transition: var(--transition);
+    }
+
+    nav a:hover::after {
+        width: 100%;
+    }
+
+    nav a.active {
+        color: var(--primary-dark);
+        font-weight: 600;
+    }
+
+    nav a.active::after {
+        width: 100%;
+    }
+
+    .user-dropdown {
+        position: relative;
+        margin-left: 10px;
+    }
+
+    .user-dropdown button {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .user-dropdown button:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: var(--white);
+        min-width: 180px;
+        box-shadow: var(--shadow);
+        border-radius: 8px;
+        z-index: 1;
+        overflow: hidden;
+        right: 0;
+        top: 100%;
+    }
+
+    .user-dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    .dropdown-content a {
+        color: var(--dark);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        border-bottom: 1px solid var(--light-gray);
+        transition: var(--transition);
+    }
+
+    .dropdown-content a:hover {
+        background-color: var(--light-gray);
+        color: var(--primary);
+        padding-left: 20px;
+    }
+
+    /* Page Hero */
+    .page-hero {
+        background: linear-gradient(rgba(232, 164, 196, 0.1), rgba(232, 164, 196, 0.05));
+        padding: 80px 5%;
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .page-hero h1 {
+        font-size: 2.8rem;
+        color: var(--dark);
+        margin-bottom: 15px;
+    }
+
+    .page-hero p {
+        font-size: 1.2rem;
+        color: var(--gray);
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    /* Categories Section */
+    .categories-section {
+        padding: 0 5% 80px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+        font-size: 2.5rem;
+        color: var(--dark);
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-title h2::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background-color: var(--primary);
+    }
+
+    .section-title p {
+        color: var(--gray);
+        max-width: 700px;
+        margin: 0 auto;
+        font-size: 1.1rem;
+    }
+
+    .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 40px;
+        margin-bottom: 80px;
+    }
+
+    .category-card {
+        background-color: var(--white);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: relative;
+        cursor: pointer;
+    }
+
+    .category-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .category-image {
+        height: 250px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .category-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+    }
+
+    .category-card:hover .category-image img {
+        transform: scale(1.1);
+    }
+
+    .category-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.7));
+        display: flex;
+        align-items: flex-end;
+        padding: 25px;
+    }
+
+    .category-info {
+        color: white;
+        width: 100%;
+    }
+
+    .category-info h3 {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .category-info p {
+        font-size: 1rem;
+        opacity: 0.9;
+        margin-bottom: 15px;
+    }
+
+    .category-btn {
+        display: inline-block;
+        background-color: var(--primary);
+        color: white;
+        padding: 10px 25px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+    }
+
+    .category-btn:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-3px);
+    }
+
+    /* Products Section */
+    .products-section {
+        padding: 0 5% 80px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .products-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .products-header h2 {
+        font-size: 2rem;
+        color: var(--dark);
+    }
+
+    .category-filter {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        background-color: var(--light-gray);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+        background-color: var(--primary);
+        color: white;
+    }
+
+    .filter-btn.active {
+        background-color: var(--primary);
+        color: white;
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 35px;
+        margin-bottom: 60px;
+    }
+
+    .product-card {
+        background-color: var(--white);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-img {
+        height: 220px;
+        overflow: hidden;
+    }
+
+    .product-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+    }
+
+    .product-card:hover .product-img img {
+        transform: scale(1.05);
+    }
+
+    .product-info {
+        padding: 20px;
+    }
+
+    .product-info h4 {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+        color: var(--dark);
+    }
+
+    .product-info p {
+        color: var(--gray);
+        margin-bottom: 15px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .product-price {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 15px;
+    }
+
+    .price {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+    }
+
+    .add-to-cart {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .add-to-cart:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+    /* No Products Message */
+    .no-products {
+        text-align: center;
+        padding: 60px 20px;
+        background-color: var(--light-gray);
+        border-radius: 15px;
+        margin-bottom: 60px;
+    }
+
+    .no-products i {
+        font-size: 4rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+    }
+
+    .no-products h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: var(--dark);
+    }
+
+    .no-products p {
+        color: var(--gray);
+        max-width: 600px;
+        margin: 0 auto 25px;
+    }
+
+    /* Footer */
+    footer {
+        background-color: #2c2c2c;
+        color: var(--light);
+        padding-top: 60px;
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        padding: 0 5% 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .footer-container div {
+        padding: 0 15px;
+    }
+
+    .footer-container h4 {
+        font-size: 1.3rem;
+        margin-bottom: 25px;
+        color: var(--white);
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .footer-container h4::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 2px;
+        background-color: var(--primary);
+    }
+
+    .footer-container p {
+        color: #aaa;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    .footer-container a {
+        display: block;
+        color: #aaa;
+        text-decoration: none;
+        margin-bottom: 12px;
+        transition: var(--transition);
+    }
+
+    .footer-container a:hover {
+        color: var(--primary);
+        padding-left: 5px;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding: 25px 5%;
+        border-top: 1px solid #444;
+        color: #aaa;
+        font-size: 0.9rem;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+        .categories-grid {
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+        
+        .products-grid {
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        }
+    }
+
+    @media (max-width: 768px) {
+        .header-container {
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px 0;
+        }
+        
+        nav {
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .page-hero {
+            padding: 60px 5%;
+        }
+        
+        .page-hero h1 {
+            font-size: 2.2rem;
+        }
+        
+        .products-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .category-filter {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .categories-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+        }
+        
+        .footer-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="logo-container">
+            <img src="images/Logos/logo (7).png" class="logo" alt="Floral Decors Logo">
+            <span class="logo-text">Floral Decors</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="categories.html" class="active">Categories</a>
+            <a href="flowers.html">Flowers</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <div class="user-dropdown">
+                <button><i class="fas fa-user"></i> User</button>
+                <div class="dropdown-content">
+                    <a href="loginform.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="signupform.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+                    <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Page Hero -->
+<section class="page-hero">
+    <h1>Shop by Occasion</h1>
+    <p>Discover the perfect floral arrangements for every special moment in your life. From birthdays to weddings, we have something beautiful for every occasion.</p>
+</section>
+
+<!-- Categories Section -->
+<section class="categories-section">
+    <div class="section-title">
+        <h2>Our Occasions</h2>
+        <p>Browse our curated collections designed specifically for different celebrations and events</p>
+    </div>
+    
+    <div class="categories-grid">
+        <div class="category-card" data-category="birthday">
+            <div class="category-image">
+                <img src="images/categories/birthday title.jpg" alt="Birthday Floral Arrangements">
+                <div class="category-overlay">
+                    <div class="category-info">
+                        <h3>Birthday</h3>
+                        <p>Bright and cheerful flowers to celebrate special days</p>
+                        <button class="category-btn">View Collection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-card" data-category="mehndi">
+            <div class="category-image">
+                <img src="images/categories/mahandi title.jpg" alt="Mehndi Floral Decorations">
+                <div class="category-overlay">
+                    <div class="category-info">
+                        <h3>Mehndi</h3>
+                        <p>Traditional and vibrant floral decorations for Mehndi ceremonies</p>
+                        <button class="category-btn">View Collection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-card" data-category="wedding">
+            <div class="category-image">
+                <img src="images/categories/Wedding & Events title.jpg" alt="Wedding Floral Arrangements">
+                <div class="category-overlay">
+                    <div class="category-info">
+                        <h3>Wedding & Events</h3>
+                        <p>Elegant floral designs for weddings and special events</p>
+                        <button class="category-btn">View Collection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-card" data-category="anniversary">
+            <div class="category-image">
+                <img src="images/categories/Anniversary title.jpg">
+                <div class="category-overlay">
+                    <div class="category-info">
+                        <h3>Anniversary</h3>
+                        <p>Romantic arrangements to celebrate love and commitment</p>
+                        <button class="category-btn">View Collection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-card" data-category="sympathy">
+            <div class="category-image">
+                <img src="https://images.unsplash.com/photo-1560180474-e8563fd75bab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Sympathy Flowers">
+                <div class="category-overlay">
+                    <div class="category-info">
+                        <h3>Sympathy</h3>
+                        <p>Thoughtful arrangements to express condolences</p>
+                        <button class="category-btn">View Collection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-card" data-category="corporate">
+            <div class="category-image">
+                <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Corporate Events">
+                <div class="category-overlay">
+                    <div class="category-info">
+                        <h3>Corporate</h3>
+                        <p>Professional arrangements for business events and offices</p>
+                        <button class="category-btn">View Collection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section">
+    <div class="products-header">
+        <h2>Featured Products</h2>
+        <div class="category-filter">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="birthday">Birthday</button>
+            <button class="filter-btn" data-filter="mehndi">Mehndi</button>
+            <button class="filter-btn" data-filter="wedding">Wedding</button>
+            <button class="filter-btn" data-filter="anniversary">Anniversary</button>
+        </div>
+    </div>
+    
+    <div class="products-grid" id="products">
+        <!-- Products will be dynamically loaded here -->
+    </div>
+    
+    <!-- No products message (initially hidden) -->
+    <div class="no-products" id="no-products" style="display: none;">
+        <i class="fas fa-seedling"></i>
+        <h3>No Products Found</h3>
+        <p>We don't have any products in this category yet. Please check back soon or browse other categories.</p>
+        <button class="category-btn" onclick="showAllProducts()">Show All Products</button>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div>
+            <h4>About Floral Decors</h4>
+            <p>Floral Decors delivers premium flowers and decoration services across Pakistan. With over a decade of experience, we create unforgettable floral experiences.</p>
+        </div>
+        <div>
+            <h4>Quick Links</h4>
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="flowers.html">Flowers</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div>
+            <h4>Contact Us</h4>
+            <p><i class="fas fa-envelope"></i> Email: info@floraldecors.com</p>
+            <p><i class="fas fa-phone"></i> Phone: +92 300 1234567</p>
+            <p><i class="fas fa-map-marker-alt"></i> Address: Main Boulevard, Lahore, Pakistan</p>
+        </div>
+        <div>
+            <h4>Follow Us</h4>
+            <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="#"><i class="fab fa-pinterest"></i> Pinterest</a>
+            <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2025 Floral Decors. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--primary);"></i>
+    </div>
+</footer>
+
+<script>
+    // Sample product data
+    const products = [
+        {
+            id: 1,
+            name: "Birthday Bliss Bouquet",
+            description: "A vibrant mix of sunflowers, roses, and lilies perfect for birthday celebrations.",
+            price: "Rs. 3,499",
+            category: "birthday",
+            image: "images/categories/Birthday Bliss Bouquet.jpg"
+        },
+        {
+            id: 2,
+            name: "Mehndi Floral Garland",
+            description: "Traditional floral garland for Mehndi ceremonies with marigolds and roses.",
+            price: "Rs. 2,999",
+            category: "mehndi",
+            image: "images/categories/Mehndi Floral Garland.jpg"
+        },
+        {
+            id: 3,
+            name: "Bridal Bouquet",
+            description: "Elegant white roses and orchids for the perfect wedding day.",
+            price: "Rs. 5,999",
+            category: "wedding",
+            image: "images/categories/Bridal Bouquet.jpg"
+        },
+        {
+            id: 4,
+            name: "Romantic Anniversary Set",
+            description: "Deep red roses with baby's breath for celebrating love.",
+            price: "Rs. 4,499",
+            category: "anniversary",
+            image: "images/categories/Romantic Anniversary Set.jpg"
+        },
+        {
+            id: 5,
+            name: "Joyful Birthday Basket",
+            description: "Colorful mixed flowers in a beautiful basket arrangement.",
+            price: "Rs. 3,999",
+            category: "birthday",
+            image: "images/categories/Joyful Birthday Basket.jpg"
+        },
+        {
+            id: 6,
+            name: "Mehndi Stage Decoration",
+            description: "Complete floral decoration set for Mehndi stage.",
+            price: "Rs. 12,999",
+            category: "mehndi",
+            image: "images/categories/Mehndi Stage Decoration.jpg"
+        },
+        {
+            id: 7,
+            name: "Wedding Centerpieces",
+            description: "Elegant table centerpieces for wedding receptions.",
+            price: "Rs. 2,499",
+            category: "wedding",
+            image: "images/categories/Wedding Centerpieces.jpg"
+        },
+        {
+            id: 8,
+            name: "Golden Anniversary Roses",
+            description: "Premium golden-tipped roses for milestone anniversaries.",
+            price: "Rs. 6,999",
+            category: "anniversary",
+            image: "images/categories/Golden Anniversary Roses.jpg"
+        }
+    ];
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load all products initially
+        loadProducts('all');
+        
+        // Set up category card click events
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const category = this.getAttribute('data-category');
+                filterProducts(category);
+                
+                // Update filter buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.getAttribute('data-filter') === category) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // If "all" category is selected, activate the all button
+                if (category === 'all') {
+                    document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+                }
+            });
+        });
+        
+        // Set up filter button events
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const filter = this.getAttribute('data-filter');
+                
+                // Update active button
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Filter products
+                filterProducts(filter);
+            });
+        });
+        
+        // User dropdown functionality
+        const userDropdowns = document.querySelectorAll('.user-dropdown');
+        
+        userDropdowns.forEach(dropdown => {
+            const button = dropdown.querySelector('button');
+            const content = dropdown.querySelector('.dropdown-content');
+            
+            // Toggle dropdown on button click
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                content.style.display = content.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // Close dropdown when clicking elsewhere
+            document.addEventListener('click', () => {
+                content.style.display = 'none';
+            });
+            
+            // Prevent dropdown from closing when clicking inside it
+            content.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+        
+        // Header shadow on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+            }
+        });
+    });
+
+    // Load products based on filter
+    function loadProducts(filter) {
+        const productsGrid = document.getElementById('products');
+        const noProductsMsg = document.getElementById('no-products');
+        
+        // Clear existing products
+        productsGrid.innerHTML = '';
+        
+        // Filter products
+        let filteredProducts;
+        if (filter === 'all') {
+            filteredProducts = products;
+        } else {
+            filteredProducts = products.filter(product => product.category === filter);
+        }
+        
+        // Display products or show no products message
+        if (filteredProducts.length > 0) {
+            noProductsMsg.style.display = 'none';
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-img">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h4>${product.name}</h4>
+                        <p>${product.description}</p>
+                        <div class="product-price">
+                            <span class="price">${product.price}</span>
+                            <button class="add-to-cart" onclick="addToCart(${product.id})">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        } else {
+            noProductsMsg.style.display = 'block';
+        }
+    }
+
+    // Filter products function
+    function filterProducts(category) {
+        loadProducts(category);
+        
+        // Scroll to products section
+        document.querySelector('.products-section').scrollIntoView({
+            behavior: 'smooth'
+        });
+    }
+
+    // Show all products
+    function showAllProducts() {
+        loadProducts('all');
+        
+        // Update filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('data-filter') === 'all') {
+                btn.classList.add('active');
+            }
+        });
+    }
+
+    // Add to cart function
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        alert(`Added "${product.name}" to cart!`);
+        // In a real application, you would update the cart state here
+    }
+</script>
+</body>
+</html>
